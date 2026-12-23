@@ -46,7 +46,13 @@ npm install --legacy-peer-deps
 
 ### Chạy môi trường phát triển (Dev Server)
 
-**Trên Windows PowerShell:**
+**Lệnh chạy nhanh 1 dòng (Windows PowerShell):**
+```powershell
+cd web; $env:NODE_OPTIONS="--openssl-legacy-provider"; npm run serve
+```
+*(Nếu mở PowerShell từ thư mục bất kỳ, thay `cd web` bằng `cd D:\mind-map\web`.)*
+
+**Hoặc chạy từng dòng (Windows PowerShell):**
 ```powershell
 cd web
 $env:NODE_OPTIONS="--openssl-legacy-provider"
@@ -59,13 +65,17 @@ cd web
 NODE_OPTIONS=--openssl-legacy-provider npm run serve
 ```
 
-Sau khi chạy xong, mở trình duyệt tại địa chỉ hiển thị trên terminal (mặc định `http://localhost:8080`).
+- Đợi terminal báo `DONE Compiled successfully`, sau đó mở trình duyệt truy cập **http://localhost:8080**.
+- Để dừng server, nhấn `Ctrl + C` trong cửa sổ terminal.
+
+### Lưu trữ dữ liệu sơ đồ
+
+- **Tự động lưu trên trình duyệt (`localStorage`)**: Mọi thay đổi được tự động lưu theo trình duyệt và địa chỉ `http://localhost:8080`. Lần sau chạy lại đúng địa chỉ trên cùng trình duyệt đó sẽ còn nguyên dữ liệu.
+- **Lưu thành tệp trên máy tính (khuyên dùng)**: Sử dụng nút **Lưu thành** / **Tạo mới** trên thanh công cụ để lưu thành tệp `.smm` vào ổ cứng; lần sau dùng **Mở tệp** hoặc **Thư mục** để mở lại và chỉnh sửa tiếp.
 
 ### Biên dịch bản phát hành (Build)
 ```powershell
-cd web
-$env:NODE_OPTIONS="--openssl-legacy-provider"
-npm run build
+cd web; $env:NODE_OPTIONS="--openssl-legacy-provider"; npm run build
 ```
 
 ## Phím tắt thông dụng
