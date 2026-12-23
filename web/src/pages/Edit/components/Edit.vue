@@ -116,7 +116,7 @@ import { showLoading, hideLoading } from '@/utils/loading'
 import handleClipboardText from '@/utils/handleClipboardText'
 import { getParentWithClass } from '@/utils'
 import Scrollbar from './Scrollbar.vue'
-import exampleData from 'simple-mind-map/example/exampleData'
+import exampleData from '@/config/exampleData'
 import FormulaSidebar from './FormulaSidebar.vue'
 import NodeOuterFrame from './NodeOuterFrame.vue'
 import NodeTagStyle from './NodeTagStyle.vue'
@@ -244,7 +244,6 @@ export default {
     this.$bus.$on('localStorageExceeded', this.onLocalStorageExceeded)
     window.addEventListener('resize', this.handleResize)
     this.$bus.$on('showDownloadTip', this.showDownloadTip)
-    this.webTip()
   },
   beforeDestroy() {
     this.$bus.$off('execCommand', this.execCommand)
@@ -369,6 +368,11 @@ export default {
         },
         openRealtimeRenderOnNodeTextEdit: true,
         enableAutoEnterTextEditWhenKeydown: true,
+        defaultInsertSecondLevelNodeText: this.$t('edit.secondLevelNode'),
+        defaultInsertBelowSecondLevelNodeText: this.$t('edit.branchTopic'),
+        defaultGeneralizationText: this.$t('edit.generalization'),
+        defaultAssociativeLineText: this.$t('edit.associativeLine'),
+        defaultOuterFrameText: this.$t('edit.outerFrame'),
         demonstrateConfig: {
           openBlankMode: false
         },
@@ -627,19 +631,8 @@ export default {
       this.$bus.$emit('importFile', file)
     },
 
-    // 网页版试用提示
-    webTip() {
-      const storageKey = 'webUseTip'
-      const data = localStorage.getItem(storageKey)
-      if (data) {
-        return
-      }
-      this.showDownloadTip(
-        '重要提示',
-        '网页版仅供试用，请下载客户端获得完整体验~'
-      )
-      localStorage.setItem(storageKey, 1)
-    },
+    // Thông báo hướng dẫn
+    webTip() {},
 
     showDownloadTip(title, desc) {
       const h = this.$createElement
@@ -660,8 +653,7 @@ export default {
               'a',
               {
                 attrs: {
-                  href:
-                    'https://sxmind.cn/',
+                  href: 'https://github.com/HuyVeo/Sodotuduy',
                   target: '_blank'
                 },
                 style: {
@@ -669,7 +661,7 @@ export default {
                   marginRight: '12px'
                 }
               },
-              '详细了解：https://sxmind.cn/'
+              'Xem mã nguồn tại GitHub'
             )
           ])
         ]),

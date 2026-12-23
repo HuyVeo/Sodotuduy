@@ -61,7 +61,9 @@
             </div>
             <div class="contentRow">
               <div class="contentName">{{ $t('export.options') }}</div>
-              <div class="contentValue info" v-if="noOptions">无</div>
+              <div class="contentValue info" v-if="noOptions">
+                {{ $t('export.noOptions') }}
+              </div>
               <div class="contentValue" v-else>
                 <div
                   class="valueItem"
@@ -177,7 +179,7 @@ export default {
     }),
 
     downTypeList() {
-      const list = downTypeList[this.$i18n.locale] || downTypeList.zh
+      const list = downTypeList[this.$i18n.locale] || downTypeList.vi
       return list.filter(item => {
         if (item.type === 'mm') {
           return false

@@ -1,6 +1,9 @@
-T<template>
+<template>
   <div class="doc">
-    文档已迁移至：<a href="https://wanglin2.github.io/mind-map-docs/">新地址</a>
+    Tài liệu dự án Sơ Đồ Tư Duy:
+    <a href="https://github.com/HuyVeo/Sodotuduy" target="_blank"
+      >GitHub Sodotuduy</a
+    >
   </div>
 </template>
 
@@ -19,6 +22,7 @@ T<template>
 
   a {
     color: #1ea59a;
+    margin-left: 8px;
   }
 }
 </style>

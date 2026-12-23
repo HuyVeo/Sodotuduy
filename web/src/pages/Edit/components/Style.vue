@@ -583,14 +583,14 @@ export default {
       activeSidebar: state => state.activeSidebar
     }),
     fontFamilyList() {
-      return fontFamilyList[this.$i18n.locale] || fontFamilyList.zh
+      return fontFamilyList[this.$i18n.locale] || fontFamilyList.vi
     },
     borderDasharrayList() {
-      return borderDasharrayList[this.$i18n.locale] || borderDasharrayList.zh
+      return borderDasharrayList[this.$i18n.locale] || borderDasharrayList.vi
     },
     shapeList() {
       return [
-        ...(shapeList[this.$i18n.locale] || shapeList.zh),
+        ...(shapeList[this.$i18n.locale] || shapeList.vi),
         ...this.mindMap.extendShapeList
           .filter(item => {
             return !['fishHead'].includes(item.name)
@@ -616,11 +616,11 @@ export default {
     },
     linearGradientDirList() {
       return (
-        linearGradientDirList[this.$i18n.locale] || linearGradientDirList.zh
+        linearGradientDirList[this.$i18n.locale] || linearGradientDirList.vi
       )
     },
     alignList() {
-      return alignList[this.$i18n.locale] || alignList.zh
+      return alignList[this.$i18n.locale] || alignList.vi
     }
   },
   watch: {

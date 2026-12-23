@@ -881,27 +881,27 @@ export default {
       bgList: state => state.bgList
     }),
     lineStyleList() {
-      return lineStyleList[this.$i18n.locale] || lineStyleList.zh
+      return lineStyleList[this.$i18n.locale] || lineStyleList.vi
     },
     rootLineKeepSameInCurveList() {
       return (
         rootLineKeepSameInCurveList[this.$i18n.locale] ||
-        rootLineKeepSameInCurveList.zh
+        rootLineKeepSameInCurveList.vi
       )
     },
     backgroundRepeatList() {
-      return backgroundRepeatList[this.$i18n.locale] || backgroundRepeatList.zh
+      return backgroundRepeatList[this.$i18n.locale] || backgroundRepeatList.vi
     },
     backgroundPositionList() {
       return (
-        backgroundPositionList[this.$i18n.locale] || backgroundPositionList.zh
+        backgroundPositionList[this.$i18n.locale] || backgroundPositionList.vi
       )
     },
     backgroundSizeList() {
-      return backgroundSizeList[this.$i18n.locale] || backgroundSizeList.zh
+      return backgroundSizeList[this.$i18n.locale] || backgroundSizeList.vi
     },
     fontFamilyList() {
-      return fontFamilyList[this.$i18n.locale] || fontFamilyList.zh
+      return fontFamilyList[this.$i18n.locale] || fontFamilyList.vi
     },
     showNodeUseLineStyle() {
       return supportNodeUseLineStyleLayouts.includes(this.currentLayout)
@@ -930,7 +930,7 @@ export default {
       return supportRootLineKeepSameInCurveLayouts.includes(this.currentLayout)
     },
     borderDasharrayList() {
-      return borderDasharrayList[this.$i18n.locale] || borderDasharrayList.zh
+      return borderDasharrayList[this.$i18n.locale] || borderDasharrayList.vi
     }
   },
   watch: {

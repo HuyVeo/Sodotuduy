@@ -14,8 +14,8 @@
       <div class="boxContent">
         <!-- 图标 -->
         <div class="iconBox" v-if="activeName === 'icon'">
-          <div class="item" v-for="item in nodeIconList" :key="item.name">
-            <div class="title">{{ item.name }}</div>
+          <div class="item" v-for="item in nodeIconList" :key="item.type">
+            <div class="title">{{ getIconGroupName(item) }}</div>
             <div class="list">
               <div
                 class="icon"
@@ -32,8 +32,8 @@
         </div>
         <!-- 贴纸 -->
         <div class="imageBox" v-if="activeName === 'image'">
-          <div class="item" v-for="item in nodeImageList" :key="item.name">
-            <div class="title">{{ item.name }}</div>
+          <div class="item" v-for="item in nodeImageList" :key="item.type">
+            <div class="title">{{ getStickerGroupName(item) }}</div>
             <div class="list">
               <div
                 class="icon"
@@ -119,6 +119,37 @@ export default {
 
     handleShowNodeIcon() {
       this.dialogVisible = true
+    },
+
+    // Dịch tên nhóm biểu tượng sang tiếng Việt
+    getIconGroupName(item) {
+      const map = {
+        '优先级图标': 'nodeIcon.priority',
+        '进度图标': 'nodeIcon.progress',
+        '表情图标': 'nodeIcon.expression',
+        '标记图标': 'nodeIcon.flag',
+        '多彩标记图标': 'nodeIcon.colorFlag',
+        '星期': 'nodeIcon.week',
+        '头像': 'nodeIcon.avatar',
+        '五角星': 'nodeIcon.star',
+        '旗帜': 'nodeIcon.banner',
+        '天气': 'nodeIcon.weather'
+      }
+      return map[item.name] ? this.$t(map[item.name]) : item.name
+    },
+
+    // Dịch tên nhóm nhãn dán sang tiếng Việt
+    getStickerGroupName(item) {
+      const map = {
+        '商务': 'sticker.business',
+        '教育': 'sticker.education',
+        '节日': 'sticker.festival',
+        '食物': 'sticker.food',
+        '医疗': 'sticker.medical',
+        '工具': 'sticker.tool',
+        '旅行': 'sticker.travel'
+      }
+      return map[item.name] ? this.$t(map[item.name]) : item.name
     },
 
     // 获取图标渲染方式

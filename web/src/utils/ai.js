@@ -88,7 +88,7 @@ class Ai {
       })
     })
     if (res.status && res.status !== 200) {
-      throw new Error('请求失败')
+      throw new Error('Yêu cầu thất bại')
     }
     return res.body.getReader()
   }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="vi">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -8,36 +8,19 @@
       content="width=device-width,user-scalable=no,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0"
     />
     <link rel="icon" href="dist/logo.ico" />
-    <title>思绪思维导图</title>
+    <title>Sơ Đồ Tư Duy</title>
     <script>
-      // 自定义静态资源的路径
+      // Đường dẫn tài nguyên tĩnh tùy chỉnh
       window.externalPublicPath = './dist/'
-      // 接管应用
+      // Chế độ tích hợp ứng dụng
       window.takeOverApp = false
-    </script>
-    <script
-      charset="UTF-8"
-      id="LA_COLLECT"
-      src="//sdk.51.la/js-sdk-pro.min.js"
-    ></script>
-    <script>
-      try {
-        LA.init({
-          id: 'KRO0WxK8GT66tYCQ',
-          ck: 'KRO0WxK8GT66tYCQ',
-          autoTrack: false
-        })
-      } catch (error) {
-        console.log(error)
-      }
     </script>
   </head>
   <body>
     <noscript>
       <strong
-        >We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work
-        properly without JavaScript enabled. Please enable it to
-        continue.</strong
+        >Rất tiếc, Sơ Đồ Tư Duy cần bật JavaScript để hoạt động. Vui lòng bật
+        JavaScript trong trình duyệt để tiếp tục.</strong
       >
     </noscript>
     <div id="app"></div>
@@ -50,7 +33,7 @@
               mindMapData: {
                 root: {
                   data: {
-                    text: '根节点'
+                    text: 'Chủ đề trung tâm'
                   },
                   children: []
                 },
@@ -63,7 +46,7 @@
                 view: null
               },
               mindMapConfig: {},
-              lang: 'zh',
+              lang: 'vi',
               localConfig: null
             })
           }, 200)
@@ -71,51 +54,38 @@
       }
       const setTakeOverAppMethods = data => {
         window.takeOverAppMethods = {}
-        // 获取思维导图数据的函数
         window.takeOverAppMethods.getMindMapData = () => {
           return data.mindMapData
         }
-        // 保存思维导图数据的函数
         window.takeOverAppMethods.saveMindMapData = data => {
           console.log(data)
         }
-        // 获取思维导图配置，也就是实例化时会传入的选项
         window.takeOverAppMethods.getMindMapConfig = () => {
           return data.mindMapConfig
         }
-        // 保存思维导图配置
         window.takeOverAppMethods.saveMindMapConfig = config => {
           console.log(config)
         }
-        // 获取语言的函数
         window.takeOverAppMethods.getLanguage = () => {
           return data.lang
         }
-        // 保存语言的函数
         window.takeOverAppMethods.saveLanguage = lang => {
           console.log(lang)
         }
-        // 获取本地配置的函数
         window.takeOverAppMethods.getLocalConfig = () => {
           return data.localConfig
         }
-        // 保存本地配置的函数
         window.takeOverAppMethods.saveLocalConfig = config => {
           console.log(config)
         }
       }
       window.onload = async () => {
         if (!window.takeOverApp) return
-        // 请求数据
         const data = await getDataFromBackend()
-        // 设置全局的方法
         setTakeOverAppMethods(data)
-        // 思维导图实例创建完成事件
         window.$bus.$on('app_inited', mindMap => {
           console.log(mindMap)
         })
-        // 可以通过window.$bus.$on()来监听应用的一些事件
-        // 实例化页面
         window.initApp()
       }
     </script>

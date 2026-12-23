@@ -6,7 +6,6 @@ import {
   lineWidthList,
   lineHeightList,
   store,
-  langList,
   shapeListMap,
   lineStyleMap,
   fontFamilyList as fontFamilyListZh,
@@ -63,6 +62,7 @@ import {
   layoutGroupList as layoutGroupListZhtw
 } from './zhtw'
 import {
+  langList,
   fontFamilyList as fontFamilyListVi,
   borderDasharrayList as borderDasharrayListVi,
   lineStyleList as lineStyleListVi,

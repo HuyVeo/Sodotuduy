@@ -416,12 +416,12 @@ export default {
       activeSidebar: state => state.activeSidebar,
       isDark: state => state.localConfig.isDark,
       borderDasharrayList() {
-        return borderDasharrayList[this.$i18n.locale] || borderDasharrayList.zh
+        return borderDasharrayList[this.$i18n.locale] || borderDasharrayList.vi
       }
     }),
 
     fontFamilyList() {
-      return fontFamilyList[this.$i18n.locale] || fontFamilyList.zh
+      return fontFamilyList[this.$i18n.locale] || fontFamilyList.vi
     }
   },
   watch: {

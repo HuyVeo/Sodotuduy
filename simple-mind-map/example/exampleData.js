@@ -863,30 +863,30 @@ const data4 = {
     }
 }
 
-// 带概要
+// Dữ liệu mẫu có tóm tắt
 const data5 = {
     "root": {
         "data": {
-            "text": "根节点"
+            "text": "Sơ Đồ Tư Duy"
         },
         "children": [
             {
                 "data": {
-                    "text": "二级节点",
+                    "text": "Ý tưởng chính",
                     "generalization": {
-                        "text": "概要",
+                        "text": "Tóm tắt",
                     }
                 },
                 "children": [
                     {
                         "data": {
-                            "text": "分支主题"
+                            "text": "Nhánh con 1"
                         },
                         "children": []
                     },
                     {
                         "data": {
-                            "text": "分支主题"
+                            "text": "Nhánh con 2"
                         },
                         "children": []
                     }
@@ -896,11 +896,11 @@ const data5 = {
     }
 }
 
-// 富文本数据v0.4.0+，需要使用RichText插件才支持富文本编辑
+// Dữ liệu văn bản định dạng nâng cao
 const richTextData = {
     "root": {
         "data": {
-            "text": "<a href='https://sxmind.cn/' target='_blank'>思绪思维导图</a>",
+            "text": "<a href='https://github.com/HuyVeo/Sodotuduy' target='_blank'>Sơ Đồ Tư Duy</a>",
             "richText": true
         },
         "children": []
@@ -910,7 +910,7 @@ const richTextData = {
 const rootData = {
     "root": {
         "data": {
-            "text": "根节点"
+            "text": "Chủ đề trung tâm"
         },
         "children": []
     }

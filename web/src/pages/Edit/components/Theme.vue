@@ -20,7 +20,7 @@
           <div class="imgBox">
             <img :src="item.img || themeImgMap[item.value]" alt="" />
           </div>
-          <div class="name">{{ item.name }}</div>
+          <div class="name">{{ getThemeName(item) }}</div>
         </div>
       </div>
     </div>
@@ -52,12 +52,71 @@ export default {
     return {
       themeList: [
         {
-          name: '默认主题',
+          name: 'Mặc định',
           value: 'default',
           dark: false
         },
         ...themeList
       ].reverse(),
+      themeNameMapVi: {
+        default: 'Mặc định',
+        classic: 'Cổ điển tối',
+        blackHumour: 'Hài hước đen',
+        lateNightOffice: 'Văn phòng đêm khuya',
+        blackGold: 'Đen ánh kim',
+        orangeJuice: 'Cam đêm',
+        neonLamp: 'Đèn Neon',
+        darkNightLceBlade: 'Đêm băng giá',
+        dark: 'Nền tối 1',
+        dark2: 'Nền tối 2',
+        dark3: 'Nền tối 3',
+        dark4: 'Nền tối 4',
+        dark5: 'Nền tối 5',
+        dark6: 'Nền tối 6',
+        dark7: 'Nền tối 7',
+        skyGreen: 'Xanh trời thanh',
+        classicGreen: 'Xanh lá cổ điển',
+        classicBlue: 'Xanh dương cổ điển',
+        blueSky: 'Bầu trời xanh',
+        brainImpairedPink: 'Hồng phấn',
+        earthYellow: 'Vàng đất',
+        freshGreen: 'Xanh lá tươi',
+        freshRed: 'Đỏ tươi',
+        romanticPurple: 'Tím lãng mạn',
+        pinkGrape: 'Nho hồng',
+        mint: 'Xanh bạc hà',
+        gold: 'Hoàng kim',
+        vitalityOrange: 'Cam năng động',
+        greenLeaf: 'Lá xanh',
+        minions: 'Vàng tươi',
+        simpleBlack: 'Đen tối giản',
+        courseGreen: 'Xanh học tập',
+        coffee: 'Nâu cà phê',
+        redSpirit: 'Đỏ nhiệt huyết',
+        avocado: 'Xanh quả bơ',
+        autumn: 'Sắc thu',
+        oreo: 'Đen trắng tương phản',
+        shallowSea: 'Biển nông',
+        lemonBubbles: 'Bong bóng chanh',
+        rose: 'Hoa hồng',
+        seaBlueLine: 'Nét xanh biển',
+        morandi: 'Tông trầm dịu mắt',
+        cactus: 'Xương rồng',
+        classic2: 'Cổ điển 2',
+        classic3: 'Cổ điển 3',
+        classic4: 'Cổ điển 4',
+        classic5: 'Cổ điển 5',
+        classic6: 'Cổ điển 6',
+        classic7: 'Cổ điển 7',
+        classic8: 'Cổ điển 8',
+        classic9: 'Cổ điển 9',
+        classic10: 'Cổ điển 10',
+        classic11: 'Cổ điển 11',
+        classic12: 'Cổ điển 12',
+        classic13: 'Cổ điển 13',
+        classic14: 'Cổ điển 14',
+        classic15: 'Cổ điển 15'
+      },
       themeImgMap,
       theme: '',
       activeName: '',
@@ -101,6 +160,16 @@ export default {
   },
   methods: {
     ...mapMutations(['setLocalConfig']),
+
+    getThemeName(item) {
+      if (item.value === 'default') {
+        return this.$t('theme.default')
+      }
+      if (this.$i18n.locale === 'vi' && this.themeNameMapVi[item.value]) {
+        return this.themeNameMapVi[item.value]
+      }
+      return this.themeNameMapVi[item.value] || item.name
+    },
 
     handleViewThemeChange() {
       this.theme = this.mindMap.getTheme()

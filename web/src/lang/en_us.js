@@ -176,6 +176,7 @@ export default {
     addFooterText: 'Add text at the footer',
     desc: 'Desc',
     options: 'Options',
+    noOptions: 'None',
     isFitBg:
       'Whether to display the complete background image (effective when a background image is used)',
     format: 'Format',
@@ -204,6 +205,9 @@ export default {
     mdPlaceholder: 'Please enter the content in Markdown format',
     mdEmptyTip: 'The content cannot be empty'
   },
+  imgUpload: {
+    tip: 'Click here to select an image or drag and drop here'
+  },
   navigatorToolbar: {
     openMiniMap: 'Open mini map',
     closeMiniMap: 'Close mini map',
@@ -221,14 +225,38 @@ export default {
   nodeHyperlink: {
     title: 'Link',
     link: 'Href',
-    name: 'Name'
+    name: 'Name',
+    none: 'None'
   },
   nodeIcon: {
-    title: 'Icon'
+    title: 'Icon',
+    priority: 'Priority',
+    progress: 'Progress',
+    expression: 'Emoji',
+    flag: 'Flags',
+    colorFlag: 'Color Markers',
+    week: 'Days of Week',
+    avatar: 'Avatars',
+    star: 'Stars',
+    banner: 'Banners',
+    weather: 'Weather'
+  },
+  sticker: {
+    business: 'Business',
+    education: 'Education',
+    festival: 'Festival',
+    food: 'Food',
+    medical: 'Medical',
+    tool: 'Tools',
+    travel: 'Travel'
   },
   nodeImage: {
     title: 'Image',
-    imgTitle: 'Title'
+    imgTitle: 'Title',
+    method1: 'Method 1: Upload image',
+    method2: 'Method 2: Image URL',
+    urlLabel: 'Image URL',
+    optional: 'Optional'
   },
   nodeNote: {
     title: 'Note'
@@ -300,6 +328,7 @@ export default {
   },
   theme: {
     title: 'Theme',
+    default: 'Default',
     classics: 'Classics',
     dark: 'Darkness',
     simple: 'Simple',
@@ -352,9 +381,17 @@ export default {
       'Please export the currently edited file before creating a new one, Beware of content loss',
     openFileTip:
       'Please export the currently edited file before opening it, Beware of content loss',
-    ai: 'AI'
+    ai: 'AI',
+    editBtn: 'Edit',
+    importBtn: 'Import',
+    unsavedTip: 'You have unsaved changes'
   },
   edit: {
+    secondLevelNode: 'Main Topic',
+    branchTopic: 'Subtopic',
+    generalization: 'Summary',
+    associativeLine: 'Relationship',
+    outerFrame: 'Boundary',
     newFeatureNoticeTitle: 'New feature reminder',
     newFeatureNoticeMessage:
       'This update supports node rich text editing, But there are some defects, The most important impact is that the time to export the image is proportional to the number of nodes, Therefore, if you are more dependent on export requirements, you can use【Base style】-【Other config】-【Enable node rich text editing】Set to turn off rich text editing mode.',

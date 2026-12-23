@@ -53,7 +53,7 @@ export default {
     }),
 
     layoutGroupList() {
-      const groupList = layoutGroupList[this.$i18n.locale] || layoutGroupList.zh
+      const groupList = layoutGroupList[this.$i18n.locale] || layoutGroupList.vi
       return groupList.map(group => {
         let list = [...group.list].filter(item => {
           return !['rightFishbone', 'rightFishbone2'].includes(item)

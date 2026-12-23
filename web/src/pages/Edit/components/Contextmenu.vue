@@ -291,10 +291,10 @@ export default {
       return !!this.node.getData('note')
     },
     numberTypeList() {
-      return numberTypeList[this.$i18n.locale] || numberTypeList.zh
+      return numberTypeList[this.$i18n.locale] || numberTypeList.vi
     },
     numberLevelList() {
-      return numberLevelList[this.$i18n.locale] || numberLevelList.zh
+      return numberLevelList[this.$i18n.locale] || numberLevelList.vi
     },
     hasCheckbox() {
       return !!this.node.getData('checkbox')

@@ -116,14 +116,14 @@
                     size="mini"
                     v-if="data.enableEdit"
                     @click="editLocalFile(data)"
-                    >编辑</el-button
+                    >{{ $t('toolbar.editBtn') }}</el-button
                   >
                   <el-button
                     type="text"
                     size="mini"
                     v-else
                     @click="importLocalFile(data)"
-                    >导入</el-button
+                    >{{ $t('toolbar.importBtn') }}</el-button
                   >
                 </div>
               </span>
@@ -152,7 +152,7 @@ import Export from './Export.vue'
 import Import from './Import.vue'
 import { mapState } from 'vuex'
 import { Notification } from 'element-ui'
-import exampleData from 'simple-mind-map/example/exampleData'
+import exampleData from '@/config/exampleData'
 import { getData } from '../../../api'
 import ToolbarNodeBtnList from './ToolbarNodeBtnList.vue'
 import { throttle, isMobile } from 'simple-mind-map/src/utils/index'
@@ -305,7 +305,7 @@ export default {
 
     onUnload(e) {
       if (this.waitingWriteToLocalFile) {
-        const msg = '存在未保存的数据'
+        const msg = this.$t('toolbar.unsavedTip')
         e.returnValue = msg
         return msg
       }

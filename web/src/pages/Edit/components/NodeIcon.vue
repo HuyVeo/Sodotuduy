@@ -5,8 +5,8 @@
     :visible.sync="dialogVisible"
     width="500"
   >
-    <div class="item" v-for="item in nodeIconList" :key="item.name">
-      <div class="title">{{ item.name }}</div>
+    <div class="item" v-for="item in nodeIconList" :key="item.type">
+      <div class="title">{{ getIconGroupName(item) }}</div>
       <div class="list">
         <div
           class="icon"
@@ -58,6 +58,22 @@ export default {
 
     handleShowNodeIcon() {
       this.dialogVisible = true
+    },
+
+    getIconGroupName(item) {
+      const map = {
+        '优先级图标': 'nodeIcon.priority',
+        '进度图标': 'nodeIcon.progress',
+        '表情图标': 'nodeIcon.expression',
+        '标记图标': 'nodeIcon.flag',
+        '多彩标记图标': 'nodeIcon.colorFlag',
+        '星期': 'nodeIcon.week',
+        '头像': 'nodeIcon.avatar',
+        '五角星': 'nodeIcon.star',
+        '旗帜': 'nodeIcon.banner',
+        '天气': 'nodeIcon.weather'
+      }
+      return map[item.name] ? this.$t(map[item.name]) : item.name
     },
 
     getHtml(icon) {

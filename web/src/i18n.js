@@ -6,7 +6,8 @@ Vue.use(VueI18n)
 
 const i18n = new VueI18n({
   messages,
-  fallbackLocale: 'zh'
+  locale: 'vi',
+  fallbackLocale: 'vi'
 })
 
 export default i18n

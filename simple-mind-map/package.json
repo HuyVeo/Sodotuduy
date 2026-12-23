@@ -1,7 +1,7 @@
 {
   "name": "simple-mind-map",
   "version": "0.14.0-fix.3",
-  "description": "一个简单的web在线思维导图",
+  "description": "Thư viện vẽ sơ đồ tư duy trực tuyến bằng JavaScript và SVG",
   "authors": [
     {
       "name": "思绪思维导图",

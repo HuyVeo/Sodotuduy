@@ -1,4 +1,4 @@
-import exampleData from 'simple-mind-map/example/exampleData'
+import exampleData from '@/config/exampleData'
 import { simpleDeepClone } from 'simple-mind-map/src/utils/index'
 import Vue from 'vue'
 import vuexStore from '@/store'
@@ -102,17 +102,17 @@ export const storeLang = lang => {
   localStorage.setItem(SIMPLE_MIND_MAP_LANG, lang)
 }
 
-// 获取存储的语言
+// Lấy ngôn ngữ đã lưu (mặc định Tiếng Việt)
 export const getLang = () => {
   if (window.takeOverApp) {
-    return window.takeOverAppMethods.getLanguage() || 'zh'
+    return window.takeOverAppMethods.getLanguage() || 'vi'
   }
   let lang = localStorage.getItem(SIMPLE_MIND_MAP_LANG)
-  if (lang) {
+  if (lang === 'vi' || lang === 'en') {
     return lang
   }
-  storeLang('zh')
-  return 'zh'
+  storeLang('vi')
+  return 'vi'
 }
 
 // 存储本地配置

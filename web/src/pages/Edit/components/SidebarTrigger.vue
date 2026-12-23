@@ -44,7 +44,7 @@ export default {
     }),
 
     triggerList() {
-      let list = sidebarTriggerList[this.$i18n.locale] || sidebarTriggerList.zh
+      let list = sidebarTriggerList[this.$i18n.locale] || sidebarTriggerList.vi
       if (this.isReadonly) {
         list = list.filter(item => {
           return ['outline', 'shortcutKey', 'ai'].includes(item.value)

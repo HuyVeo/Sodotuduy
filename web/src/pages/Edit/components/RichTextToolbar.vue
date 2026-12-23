@@ -170,11 +170,11 @@ export default {
     }),
 
     fontFamilyList() {
-      return fontFamilyList[this.$i18n.locale] || fontFamilyList.zh
+      return fontFamilyList[this.$i18n.locale] || fontFamilyList.vi
     },
 
     alignList() {
-      return alignList[this.$i18n.locale] || alignList.zh
+      return alignList[this.$i18n.locale] || alignList.vi
     }
   },
   created() {

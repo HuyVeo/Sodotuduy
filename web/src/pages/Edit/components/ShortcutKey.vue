@@ -39,7 +39,7 @@ export default {
     }),
 
     shortcutKeyList() {
-      return shortcutKeyList[this.$i18n.locale] || shortcutKeyList.zh
+      return shortcutKeyList[this.$i18n.locale] || shortcutKeyList.vi
     }
   },
   watch: {
